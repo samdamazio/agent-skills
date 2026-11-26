@@ -1,0 +1,7 @@
+[
+  {
+    "name": "JS do cliente, todas as rotas (brotli)",
+    "path": ".next/static/chunks/**/*.js",
+    "limit": "185 kB"
+  }
+]

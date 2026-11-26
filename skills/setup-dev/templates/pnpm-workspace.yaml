@@ -1,0 +1,23 @@
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+
+# eslint-config-next suporta ESLint 10 (desde a 16.4), mas estes plugins que
+# ele inclui ainda não declaram isso no peerDependencies. Ver docs do Next:
+# node_modules/next/dist/docs/01-app/03-api-reference/05-config/03-eslint.md
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-import>eslint: "10"
+    eslint-plugin-jsx-a11y>eslint: "10"
+    eslint-plugin-react>eslint: "10"
+
+# Proteção contra pacotes recém-publicados (ataques de supply chain costumam
+# ser detectados e removidos em horas). Só resolve versões com 3+ dias.
+# Alinhado ao cooldown do Dependabot (.github/dependabot.yml).
+minimumReleaseAge: 4320
+
+# Correções de vulnerabilidades em dependências transitivas (OSV-Scanner na CI):
+# quando o OSV apontar um pacote indireto, force a versão corrigida aqui, com o
+# GHSA no comentário, e remova a linha quando o pacote pai atualizar.
+# overrides:
+#   "<pacote-pai>><pacote-vulneravel>": "^<versão corrigida>"

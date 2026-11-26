@@ -1,0 +1,57 @@
+version: 2
+
+# Atualizações semanais com cooldown: versões novas esperam alguns dias antes
+# de virar PR (mais que o ao minimumReleaseAge do pnpm-workspace.yaml).
+# No npm, grupos por afinidade e nunca "*": um grupo curinga anula o cooldown.
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 10
+    ignore:
+      # Os tipos acompanham a versão do Node em .nvmrc; o major sobe junto com ela.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      next-react:
+        patterns:
+          ["next", "eslint-config-next", "react", "react-dom", "@types/react*"]
+      lint-format:
+        patterns:
+          ["eslint*", "@eslint/*", "typescript-eslint", "prettier*", "knip"]
+      testing:
+        patterns:
+          [
+            "vitest",
+            "@vitest/*",
+            "@vitejs/*",
+            "@testing-library/*",
+            "jsdom",
+            "@playwright/*",
+            "@axe-core/*",
+          ]
+      tailwind:
+        patterns:
+          [
+            "tailwindcss",
+            "@tailwindcss/*",
+            "tailwind-merge",
+            "prettier-plugin-tailwindcss",
+          ]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "ci"

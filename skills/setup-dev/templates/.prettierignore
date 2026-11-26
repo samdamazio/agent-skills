@@ -1,0 +1,10 @@
+# O Prettier já segue o .gitignore (.next, out, build, coverage, next-env.d.ts…).
+# Aqui entra só o que é versionado mas não deve ser formatado.
+
+# Gerado pelo pnpm
+pnpm-lock.yaml
+
+# Skills de agentes instaladas via `npx skills` (conteúdo de terceiros)
+.agents
+.claude/skills
+skills-lock.json
